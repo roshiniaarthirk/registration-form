@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+}
+
+h2{
+    color:navy;
+}
+
+form{
+    border:1px solid gray;
+    display:inline-block;
+    padding:20px;
+}
+
+input{
+    padding:6px;
+    margin:5px;
+}
+
+button{
+    padding:7px 15px;
+    background-color:green;
+    color:white;
+    border:none;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form>
+
+<input type="text" id="name" placeholder="Name" onkeyup="validateForm()"><br>
+<span id="nameError" class="error"></span><br>
+
+<input type="text" id="email" placeholder="Email" onkeyup="validateForm()"><br>
+<span id="emailError" class="error"></span><br>
+
+<input type="password" id="password" placeholder="Password" onkeyup="validateForm()"><br>
+<span id="passError" class="error"></span><br><br>
+
+<button id="submitBtn" disabled>Submit</button>
+
+</form>
+
+<script>
+
+function validateForm(){
+
+var name=document.getElementById("name").value
+var email=document.getElementById("email").value
+var password=document.getElementById("password").value
+
+var nameError=document.getElementById("nameError")
+var emailError=document.getElementById("emailError")
+var passError=document.getElementById("passError")
+
+var submitBtn=document.getElementById("submitBtn")
+
+var nameValid=false
+var emailValid=false
+var passValid=false
+
+
+// Name Validation
+if(name==""){
+nameError.innerHTML="Name cannot be empty"
+}
+else{
+nameError.innerHTML=""
+nameValid=true
+}
+
+
+// Email Validation
+var emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+if(!email.match(emailPattern)){
+emailError.innerHTML="Enter valid email"
+}
+else{
+emailError.innerHTML=""
+emailValid=true
+}
+
+
+// Password Validation
+if(password.length<6){
+passError.innerHTML="Password must be at least 6 characters"
+}
+else{
+passError.innerHTML=""
+passValid=true
+}
+
+
+// Enable Button
+if(nameValid && emailValid && passValid){
+submitBtn.disabled=false
+}
+else{
+submitBtn.disabled=true
+}
+
+}
+
+</script>
+
+</body>
+</html>
